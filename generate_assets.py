@@ -287,19 +287,6 @@ def corner_strip(rng):
 	return sheet(("up", "down", "left", "right"), rng)
 
 
-def icon():
-	"""A web strung across the corner of a dark room, the way a spider leaves one."""
-	room = Image.new("RGBA", (32, 32), (34, 30, 38, 255))
-	draw = ImageDraw.Draw(room)
-	draw.rectangle([0, 0, 31, 3], fill=(58, 52, 62, 255))
-	draw.rectangle([0, 0, 3, 31], fill=(58, 52, 62, 255))
-	rng = random.Random(7)
-	web = blank()
-	web.alpha_composite(sheet(("up", "left"), rng))
-	room.alpha_composite(web.resize((28, 28), Image.NEAREST), (4, 4))
-	return room.resize((128, 128), Image.NEAREST)
-
-
 # ---- models -----------------------------------------------------------------------------------
 
 def screen(face, toward):
@@ -543,7 +530,6 @@ def main():
 	write_json(ASSETS / MOD_ID / "animations/web_throw.json", throw_animation())
 	write_json(ASSETS / MOD_ID / "animations/web_spin.json", spin_animation())
 
-	save(icon(), ASSETS / MOD_ID / "icon.png")
 
 
 if __name__ == "__main__":
