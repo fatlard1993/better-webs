@@ -22,7 +22,8 @@ and `fabric.mod.json` (Java).
 | `mixin/SpiderMixin.java` | Gives spiders, and so cave spiders, the two goals |
 | `mixin/SnowballMixin.java` | A snowball marked as a web lands as a web |
 | `mixin/WebBlockMixin.java` | A cobweb's scheduled tick is when a thrown one comes apart |
-| `generate_assets.py` | Every texture, model and animation under `src/main/resources/assets`, and the icon |
+| `generate_assets.py` | Every texture, model and animation under `src/main/resources/assets` |
+| `generate_icon.py` | The mod menu icon, an orb web across a mineshaft corner with a spider in it |
 
 ## Strung webs
 
@@ -48,7 +49,8 @@ so anything hand-placed there is lost: put it in the script. Re-run it after cha
 `xvfb-run -a ./gradlew runClientGameTest -Ptest.level=full` runs `ThrownWebs` (a thrown web lands
 by its target, comes apart on time without string, and with mob griefing off leaves no block and
 slows instead), `SpidersComeInSizes` (four hundred of each kind rolled: ranges, averages, how often a
-big one, and what being big does), `Showcase`, which webs a stone room and a dark cave and catches
-spiders throwing and spinning, and `Mineshaft`, which finds a real mineshaft in a world of its own
-with a fixed seed and photographs its webs. The pictures land in
-`build/run/clientGameTest/screenshots`. The spinning goal is chance-driven and has no test.
+big one, and what being big does), and `Mineshaft`, which finds a real mineshaft in a world of its
+own with a fixed seed and photographs its webs. `Showcase`, which webs a stone room and a dark cave
+and catches spiders throwing and spinning, only takes pictures, so it runs only with `-Ppictures`
+added. The pictures land in `build/run/clientGameTest/screenshots`. The spinning goal is
+chance-driven and has no test.
