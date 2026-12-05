@@ -63,7 +63,9 @@ public final class ThrownWeb {
 				continue;
 			}
 			if (ball.tickCount <= STRAND_TICKS && flight.thrower().isAlive()) {
-				Silk.strand(level, Silk.spinnerets(flight.thrower()), ball.position());
+				// Every other tick: a mote of dust outlives two ticks, so the strand still reads as
+				// one line following the ball, for half what drawing it every tick sent.
+				if (ball.tickCount % 2 == 0) Silk.strand(level, Silk.spinnerets(flight.thrower()), ball.position());
 			} else {
 				Silk.puff(level, ball.position(), 1, 0.02);
 			}

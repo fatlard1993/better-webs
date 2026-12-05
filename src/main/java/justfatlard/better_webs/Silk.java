@@ -6,7 +6,12 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBundlePacket;
+import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -43,12 +48,32 @@ public final class Silk {
 		return spider.position().add(back).add(0, spider.getBbHeight() * 0.7, 0);
 	}
 
+	/** How near a player has to be to see a mote, as vanilla's own particle range. */
+	private static final double SEEN_WITHIN = 32.0;
+
+	/** Comfortably under the most a bundle may carry. */
+	private static final int MOST_PER_BUNDLE = 1024;
+
+	/**
+	 * A strand, sent to each player near enough to see it as one bundle rather than a packet a
+	 * mote: a long strand is a hundred-odd motes, and it is drawn again tick after tick while a
+	 * web is in flight.
+	 */
 	public static void strand(ServerLevel level, Vec3 from, Vec3 to) {
 		double length = from.distanceTo(to);
 		int steps = Math.max(2, (int) (length / STRAND_STEP));
-		for (int i = 0; i <= steps; i++) {
-			Vec3 at = from.lerp(to, (double) i / steps);
-			level.sendParticles(STRAND, at.x, at.y, at.z, 1, 0, 0, 0, 0);
+		for (ServerPlayer player : level.players()) {
+			List<Packet<? super ClientGamePacketListener>> motes = new ArrayList<>();
+			for (int i = 0; i <= steps; i++) {
+				Vec3 at = from.lerp(to, (double) i / steps);
+				if (!player.position().closerThan(at, SEEN_WITHIN)) continue;
+				motes.add(new ClientboundLevelParticlesPacket(STRAND, false, false, at.x, at.y, at.z, 0F, 0F, 0F, 0F, 1));
+				if (motes.size() >= MOST_PER_BUNDLE) {
+					player.connection.send(new ClientboundBundlePacket(motes));
+					motes = new ArrayList<>();
+				}
+			}
+			if (!motes.isEmpty()) player.connection.send(new ClientboundBundlePacket(motes));
 		}
 	}
 
