@@ -3,6 +3,10 @@
     "Cobwebs strung between whatever holds them, and spiders that throw webs and spin new ones."
   ],
   "versions": {
+    "1.0.2": [
+      "Logs through the mod's SLF4J logger, as the rest of the suite does, rather than printing to stdout.",
+      "A mod menu icon: one of the mod's orb webs strung across a dark mineshaft corner, beam to floor and wall to fence post, a spider sat in the middle of it with its red eyes on you."
+    ],
     "1.0.0": [
       "A cobweb held on two or more sides, by walls, floors, posts or more web, is drawn strung between them: a sheet across a corner, or one web carried on into the next.",
       "Now and then a spider hunting something five to fourteen blocks off rears back and throws a ball of web trailing a strand of silk, which leaves a cobweb where it lands that comes apart five seconds later.",
