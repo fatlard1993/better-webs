@@ -3,6 +3,10 @@
     "Cobwebs strung between whatever holds them, and spiders that throw webs and spin new ones."
   ],
   "versions": {
+    "1.0.3": [
+      "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin.",
+      "A spider's silk strand goes to each player nearby as one bundle every other tick rather than a hundred-odd particle packets a tick."
+    ],
     "1.0.2": [
       "Logs through the mod's SLF4J logger, as the rest of the suite does, rather than printing to stdout.",
       "A mod menu icon: one of the mod's orb webs strung across a dark mineshaft corner, beam to floor and wall to fence post, a spider sat in the middle of it with its red eyes on you."
