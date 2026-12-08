@@ -122,7 +122,7 @@ public final class WebSpinGoal extends Goal {
 		if (fits(level, spot)) {
 			level.setBlockAndUpdate(spot, Blocks.COBWEB.defaultBlockState());
 			Silk.puff(level, Vec3.atCenterOf(spot), 8, 0.3);
-			level.playSound(null, spot, SoundEvents.COBWEB_PLACE, SoundSource.HOSTILE, 0.8F, 1.0F);
+			level.playSound(null, spot, SoundEvents.COBWEB.placeSound().orElseThrow().value(), SoundSource.HOSTILE, 0.8F, 1.0F);
 		}
 		spot = null;
 	}

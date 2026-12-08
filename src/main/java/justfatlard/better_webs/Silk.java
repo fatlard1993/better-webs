@@ -109,7 +109,7 @@ public final class Silk {
 		Vec3 anchor = anchor(spot, holds.get(random.nextInt(holds.size())), random);
 		strand(level, spinnerets(spider), anchor);
 		strand(level, anchor, Vec3.atCenterOf(spot));
-		level.playSound(null, spot, SoundEvents.COBWEB_STEP, SoundSource.HOSTILE, 0.4F, 1.4F + random.nextFloat() * 0.3F);
+		level.playSound(null, spot, SoundEvents.COBWEB.stepSound().orElseThrow().value(), SoundSource.HOSTILE, 0.4F, 1.4F + random.nextFloat() * 0.3F);
 	}
 
 	public static void animate(Entity spider, String animation, boolean looping) {
