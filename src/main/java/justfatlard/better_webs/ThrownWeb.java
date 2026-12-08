@@ -80,7 +80,7 @@ public final class ThrownWeb {
 		level.addFreshEntity(ball);
 		FLYING.add(new Flight(ball, thrower));
 		level.playSound(null, thrower.getX(), thrower.getY(), thrower.getZ(), SoundEvents.SNOWBALL_THROW, SoundSource.HOSTILE, 0.6F, 0.6F);
-		level.playSound(null, thrower.getX(), thrower.getY(), thrower.getZ(), SoundEvents.COBWEB_HIT, SoundSource.HOSTILE, 0.8F, 1.3F);
+		level.playSound(null, thrower.getX(), thrower.getY(), thrower.getZ(), SoundEvents.COBWEB.hitSound().orElseThrow().value(), SoundSource.HOSTILE, 0.8F, 1.3F);
 	}
 
 	public static boolean is(Snowball ball) {
@@ -97,7 +97,7 @@ public final class ThrownWeb {
 		// Snowball's own burst, in the cobweb it carries, and a splash of silk round where it struck.
 		level.broadcastEntityEvent(ball, (byte) 3);
 		Silk.puff(level, Vec3.atCenterOf(at), 12, 0.35);
-		level.playSound(null, at, SoundEvents.COBWEB_PLACE, SoundSource.HOSTILE, 1.0F, 0.9F);
+		level.playSound(null, at, SoundEvents.COBWEB.placeSound().orElseThrow().value(), SoundSource.HOSTILE, 1.0F, 0.9F);
 
 		boolean left = Webs.mayChangeBlocks(level) && leave(level, at);
 		if (!left && hit instanceof EntityHitResult entity && entity.getEntity() instanceof LivingEntity living) {
