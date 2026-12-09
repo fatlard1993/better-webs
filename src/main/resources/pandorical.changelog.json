@@ -3,6 +3,9 @@
     "Cobwebs strung between whatever holds them, and spiders that throw webs and spin new ones."
   ],
   "versions": {
+    "1.0.4": [
+      "Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
+    ],
     "1.0.3": [
       "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin.",
       "A spider's silk strand goes to each player nearby as one bundle every other tick rather than a hundred-odd particle packets a tick."
