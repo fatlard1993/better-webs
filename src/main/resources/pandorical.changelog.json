@@ -1,6 +1,7 @@
 {
+  "group": "Creatures",
   "overview": [
-    "Cobwebs strung between whatever holds them, and spiders that throw webs and spin new ones."
+    "Cobwebs strung between whatever holds them, and spiders that throw webs and spin new ones. Spiders come in sizes too, and now and then a big one takes two and a half times the hits to kill."
   ],
   "versions": {
     "1.0.4": [
