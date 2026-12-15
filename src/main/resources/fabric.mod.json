@@ -8,7 +8,8 @@
     "justfatlard"
   ],
   "contact": {
-    "sources": "https://github.com/fatlard1993/better-webs"
+    "sources": "https://github.com/fatlard1993/better-webs",
+    "issues": "https://github.com/fatlard1993/better-webs/issues"
   },
   "license": "MIT",
   "icon": "assets/better-webs-justfatlard/icon.png",
