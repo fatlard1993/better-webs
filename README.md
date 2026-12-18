@@ -6,7 +6,7 @@ Cobwebs hang from what holds them, and spiders use their silk: now and then one 
 
 ![A stone room webbed the way spiders leave one](screenshots/webs-room.png)
 
-## Webs That Hang Where They Are
+## Webs that hang where they are
 
 Vanilla draws every cobweb as the same cross, floating in the middle of its block whatever is round it. Here a web looks at what holds it, a wall, a floor, a ceiling, a fence post or more web, and is drawn strung between those.
 
@@ -33,7 +33,7 @@ Spiders also come in sizes now. Most are a good deal smaller than vanilla's, any
 
 ### Pandorical
 
-Better Webs runs server-side, and Pandorical is required there: the server will not load this mod without it. The spiders are the server's alone, so everyone meets them; a thrown web flies as a snowball wearing a cobweb, so every client sees it.
+Better Webs runs server-side, and needs [Fabric API](https://modrinth.com/mod/fabric-api) and [Pandorical](https://github.com/fatlard1993/pandorical) there: the server will not load it without them. The spiders are the server's alone, so everyone meets them; a thrown web flies as a snowball wearing a cobweb, so every client sees it.
 
 **The Pandorical mod must be installed client-side** to see the strung webs and the spiders rearing and spinning. Without it a client sees vanilla's cobwebs and a spider that throws without moving, though the silk, the strands and the sounds are the same for everyone: no new blocks are added.
 
