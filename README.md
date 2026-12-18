@@ -1,6 +1,6 @@
 # Better Webs
 
-<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/better-webs"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/better-webs"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Get it on ender index"></a>
 
 Cobwebs hang from what holds them, and spiders use their silk: now and then one throws a web at what it is hunting, or spins a new one somewhere dark.
 
